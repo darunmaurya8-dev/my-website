@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food Rescue</title>
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-green-50 to-green-100 text-gray-800">
+
+  <!-- HOME PAGE -->
+  <div id="homePage">
+    <!-- Navbar -->
+    <header class="flex justify-between items-center p-6 shadow-md bg-white sticky top-0 z-50">
+      <h1 class="text-2xl font-bold text-green-700">🍲 Food Rescue</h1>
+      <nav class="space-x-6 hidden md:block">
+        <a href="#problem" class="hover:text-green-600">The Problem</a>
+        <a href="#solution" class="hover:text-green-600">Solution</a>
+        <a href="#impact" class="hover:text-green-600">Impact</a>
+        <a href="#join" class="hover:text-green-600">Join Us</a>
+      </nav>
+      <button onclick="toggleAuth(true)" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg">Get Started</button>
+    </header>
+
+    <!-- Hero -->
+    <section class="flex flex-col items-center justify-center text-center py-20 px-6">
+      <h2 class="text-4xl md:text-6xl font-bold text-green-700">Rescue Food, Feed People, Save Earth</h2>
+      <p class="mt-6 max-w-2xl text-lg text-gray-600">
+        Every day, restaurants throw away kilos of unsold food while shelters struggle to feed people.
+      </p>
+      <button onclick="toggleAuth(true)" class="mt-8 px-8 py-4 text-lg bg-green-600 hover:bg-green-700 text-white rounded-2xl">
+        Join the Movement
+      </button>
+    </section>
+
+    <!-- Problem -->
+    <section id="problem" class="py-20 px-6 bg-white">
+      <h3 class="text-3xl font-semibold text-center mb-10 text-green-700">The Problem</h3>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="shadow-lg rounded-2xl p-6 text-center">
+          <h4 class="text-xl font-semibold mt-4">Food Waste</h4>
+          <p class="text-gray-600 mt-2">Restaurants discard tons of edible food daily.</p>
+        </div>
+        <div class="shadow-lg rounded-2xl p-6 text-center">
+          <h4 class="text-xl font-semibold mt-4">Hunger</h4>
+          <p class="text-gray-600 mt-2">Millions sleep hungry despite surplus food nearby.</p>
+        </div>
+        <div class="shadow-lg rounded-2xl p-6 text-center">
+          <h4 class="text-xl font-semibold mt-4">Environment</h4>
+          <p class="text-gray-600 mt-2">Food waste increases carbon emissions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Solution -->
+    <section id="solution" class="py-20 px-6 bg-green-50 text-center">
+      <h3 class="text-3xl font-semibold mb-10 text-green-700">Our Solution</h3>
+      <p class="max-w-3xl mx-auto text-lg text-gray-700">
+        We connect restaurants, cafes, and food donors with NGOs and shelters. 
+        Using data-driven logistics, we predict surplus food and optimize pickup and delivery.
+      </p>
+    </section>
+
+    <!-- Impact -->
+    <section id="impact" class="py-20 px-6 bg-white">
+      <h3 class="text-3xl font-semibold text-center mb-10 text-green-700">Our Impact in Numbers</h3>
+      <div class="grid md:grid-cols-2 gap-10">
+        <!-- Pie Chart -->
+        <div class="shadow-lg rounded-2xl p-6">
+          <h4 class="text-xl font-semibold text-center mb-4">Food Rescue Distribution</h4>
+          <div class="relative h-64 md:h-80">
+            <canvas id="pieChart"></canvas>
+          </div>
+        </div>
+        <!-- Bar Chart -->
+        <div class="shadow-lg rounded-2xl p-6">
+          <h4 class="text-xl font-semibold text-center mb-4">Weekly Food Data</h4>
+          <div class="relative h-64 md:h-80">
+            <canvas id="barChart"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-center mt-10">
+        <button onclick="showDashboard()" class="px-6 py-3 bg-green-600 hover:bg-green-700 text-white rounded-lg">
+          View Full Dashboard
+        </button>
+      </div>
+    </section>
+
+    <!-- Join -->
+    <section id="join" class="py-20 px-6 bg-white text-center">
+      <h3 class="text-3xl font-semibold text-green-700 mb-6">Be Part of the Change</h3>
+      <p class="text-lg text-gray-600 mb-8 max-w-xl mx-auto">
+        Whether you’re a restaurant, NGO, or volunteer, you can make a huge difference.
+      </p>
+      <button onclick="toggleAuth(true)" class="px-8 py-4 text-lg bg-green-600 hover:bg-green-700 text-white rounded-2xl">
+        Sign Up Now
+      </button>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-green-700 text-white text-center py-6 mt-10">
+      <p>© 2025 Food Rescue | Designed with ❤️ by Darun Maurya</p>
+    </footer>
+  </div>
+
+  <!-- DASHBOARD PAGE -->
+  <div id="dashboardPage" class="hidden min-h-screen bg-gradient-to-br from-gray-50 to-green-50">
+    <!-- Dashboard Navbar -->
+    <header class="flex justify-between items-center p-6 shadow-md bg-white sticky top-0 z-50">
+      <h1 class="text-2xl font-bold text-green-700">📊 Dashboard</h1>
+      <button onclick="showHome()" class="bg-gray-200 px-4 py-2 rounded-lg">⬅ Back to Home</button>
+    </header>
+
+    <!-- Dashboard Stats -->
+    <section class="grid md:grid-cols-3 gap-8 p-8">
+      <div class="shadow-lg rounded-2xl p-6 text-center bg-white">
+        <h4 class="text-lg font-semibold text-green-700">Total Food Rescued</h4>
+        <p class="text-3xl font-bold mt-2">1,245 kg</p>
+      </div>
+      <div class="shadow-lg rounded-2xl p-6 text-center bg-white">
+        <h4 class="text-lg font-semibold text-green-700">Meals Served</h4>
+        <p class="text-3xl font-bold mt-2">3,560+</p>
+      </div>
+      <div class="shadow-lg rounded-2xl p-6 text-center bg-white">
+        <h4 class="text-lg font-semibold text-green-700">Partner NGOs</h4>
+        <p class="text-3xl font-bold mt-2">42</p>
+      </div>
+    </section>
+
+    <!-- Dashboard Charts -->
+    <section class="grid md:grid-cols-2 gap-10 p-8">
+      <div class="shadow-lg rounded-2xl p-6 bg-white">
+        <h4 class="text-xl font-semibold text-center mb-4">Food Rescue Distribution</h4>
+        <div class="relative h-64 md:h-80">
+          <canvas id="pieChart2"></canvas>
+        </div>
+      </div>
+      <div class="shadow-lg rounded-2xl p-6 bg-white">
+        <h4 class="text-xl font-semibold text-center mb-4">Weekly Food Data</h4>
+        <div class="relative h-64 md:h-80">
+          <canvas id="barChart2"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bg-green-700 text-white text-center py-6 mt-10">
+      <p>© 2025 Food Rescue | Dashboard by Darun Maurya</p>
+    </footer>
+  </div>
+
+  <!-- AUTH MODAL -->
+  <div id="authModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+    <div class="bg-white rounded-2xl p-8 w-96 shadow-lg text-center">
+      <h3 class="text-2xl font-bold text-green-700 mb-6">Login</h3>
+      <input type="email" placeholder="Email" class="w-full border p-3 mb-3 rounded-lg"/>
+      <input type="password" placeholder="Password" class="w-full border p-3 mb-3 rounded-lg"/>
+      <button onclick="login()" class="w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded-lg">Submit</button>
+      <button onclick="toggleAuth(false)" class="mt-4 text-gray-600">Close</button>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script>
+    function toggleAuth(show) {
+      document.getElementById("authModal").classList.toggle("hidden", !show);
+      document.getElementById("authModal").classList.toggle("flex", show);
+    }
+    function login() {
+      toggleAuth(false);
+      showDashboard();
+    }
+    function showDashboard() {
+      document.getElementById("homePage").classList.add("hidden");
+      document.getElementById("dashboardPage").classList.remove("hidden");
+      loadDashboardCharts();
+    }
+    function showHome() {
+      document.getElementById("dashboardPage").classList.add("hidden");
+      document.getElementById("homePage").classList.remove("hidden");
+    }
+
+    // Home charts
+    new Chart(document.getElementById('pieChart'), {
+      type: 'pie',
+      data: {
+        labels: ['Food Wasted', 'Food Rescued', 'Food Delivered'],
+        datasets: [{ data: [45, 35, 20], backgroundColor: ['#f59e0b', '#22c55e', '#3b82f6'] }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false
+      }
+    });
+
+    new Chart(document.getElementById('barChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+        datasets: [
+          { label: 'Rescued', data: [20,25,22,30,28,35,40], backgroundColor: '#22c55e' },
+          { label: 'Wasted', data: [30,28,32,25,27,20,15], backgroundColor: '#f59e0b' }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false
+      }
+    });
+
+    // Dashboard charts
+    function loadDashboardCharts() {
+      new Chart(document.getElementById('pieChart2'), {
+        type: 'pie',
+        data: {
+          labels: ['Food Wasted', 'Food Rescued', 'Food Delivered'],
+          datasets: [{ data: [45, 35, 20], backgroundColor: ['#f59e0b', '#22c55e', '#3b82f6'] }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false
+        }
+      });
+
+      new Chart(document.getElementById('barChart2'), {
+        type: 'bar',
+        data: {
+          labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+          datasets: [
+            { label: 'Rescued', data: [20,25,22,30,28,35,40], backgroundColor: '#22c55e' },
+            { label: 'Wasted', data: [30,28,32,25,27,20,15], backgroundColor: '#f59e0b' }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false
+        }
+      });
+    }
+  </script>
+</body>
+</html>
